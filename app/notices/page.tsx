@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import NoticeContent from "@/components/NoticeContent";
 
 type Notice = {
   id: string;
@@ -59,7 +60,7 @@ export default function NoticesPage() {
               <article key={notice.id} className="rounded-2xl border border-[#eee8f2] bg-white p-5 sm:p-6">
                 <p className="text-xs font-semibold text-[#9874ad]">{date(notice.created_at)}</p>
                 <h2 className="mt-2 text-lg font-extrabold text-[#292238]">{notice.title}</h2>
-                <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-7 text-[#665675]">{notice.content}</p>
+                <NoticeContent content={notice.content} className="mt-3 text-sm leading-7 text-[#665675]" />
               </article>
             ))}
           </div>
