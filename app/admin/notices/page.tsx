@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import AdminNav from "@/app/admin/AdminNav";
+import NoticeContent from "@/components/NoticeContent";
 import { supabase } from "@/lib/supabase";
 
 type Notice = {
@@ -145,7 +146,8 @@ export default function AdminNoticesPage() {
               <label className="mb-2 block text-sm font-semibold text-[#665675]">제목</label>
               <input maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="공지사항 제목을 입력하세요" className="mb-4 min-h-11 w-full rounded-xl border border-[#e9e2ef] px-3 text-sm outline-none focus:border-[#a875c4]" />
               <label className="mb-2 block text-sm font-semibold text-[#665675]">내용</label>
-              <textarea maxLength={10000} rows={8} value={content} onChange={(e) => setContent(e.target.value)} placeholder="공지사항 내용을 입력하세요" className="w-full resize-y rounded-xl border border-[#e9e2ef] px-3 py-3 text-sm leading-6 outline-none focus:border-[#a875c4]" />
+              <textarea maxLength={10000} rows={8} value={content} onChange={(e) => setContent(e.target.value)} placeholder={"공지사항 내용을 입력하세요\n\n링크 예시: [의견 보내기](https://www.jellian.com/support)"} className="w-full resize-y rounded-xl border border-[#e9e2ef] px-3 py-3 text-sm leading-6 outline-none focus:border-[#a875c4]" />
+              <p className="mt-2 text-xs leading-5 text-[#81768c]">글자에 링크를 연결하려면 [표시할 글자](https://주소) 형식으로 입력하세요. 예: [의견 보내기](/support)</p>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                 <label className="flex items-center gap-2 text-sm font-semibold text-[#665675]">
                   <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} className="h-4 w-4 accent-[#9145c9]" />
@@ -168,7 +170,7 @@ export default function AdminNoticesPage() {
                         <span className="text-xs text-[#9a8da5]">{date(notice.created_at)}</span>
                       </div>
                       <h3 className="font-bold text-[#292238]">{notice.title}</h3>
-                      <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-[#665675]">{notice.content}</p>
+                      <NoticeContent content={notice.content} className="mt-2 text-sm leading-6 text-[#665675]" />
                     </div>
                     <div className="flex shrink-0 gap-2">
                       <button onClick={() => startEdit(notice)} className="rounded-lg border border-[#e9e2ef] px-3 py-2 text-xs font-bold text-[#665675]">수정</button>
