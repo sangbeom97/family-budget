@@ -171,6 +171,7 @@ export default function Home() {
   } = useCategoryBudgetActions({
     currentGroupId,
     userId: session?.user?.id,
+    role,
     selectedMonth,
     fetchCategories,
     fetchBudgets,
@@ -331,6 +332,7 @@ export default function Home() {
                 savingCategories={categorizedNames.saving}
                 incomeCategories={categorizedNames.income}
                 deleteCategory={deleteCategory}
+                role={role}
               />
             )}
 
