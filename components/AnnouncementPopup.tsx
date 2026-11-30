@@ -65,8 +65,6 @@ export default function AnnouncementPopup() {
 
   const dismissWelcomePopup = () => {
     if (notice) {
-      const { data } = { data: null };
-      void data;
       // 사용자별·공지별로 확인 상태를 저장해 재방문 시 반복 노출하지 않습니다.
       supabase.auth.getUser().then(({ data: userData }) => {
         if (userData.user?.id) {
@@ -149,5 +147,4 @@ export default function AnnouncementPopup() {
       )}
     </>
   );
-}
 }
