@@ -426,12 +426,14 @@ export default function AccountView(props: AccountViewProps) {
                         <div className="mb-5 mt-4 rounded-2xl border border-[#f0e8f5] bg-white p-5 text-center shadow-sm sm:p-6">
                             <div className="text-3xl mb-2">📊</div>
                             <h3 className="font-bold text-base mb-1">Excel 가져오기 / 내보내기</h3>
-                            <p className="text-xs mb-4 text-gray-500">파일을 선택하거나 기존 데이터를 내보낼 수 있습니다.</p>
+                            <p className="text-xs mb-4 text-gray-500">{role === "member" ? "모임원은 Excel 내보내기만 사용할 수 있습니다." : "파일을 선택하거나 기존 데이터를 내보낼 수 있습니다."}</p>
                             <div className="flex flex-col justify-center gap-3 sm:flex-row">
-                                <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#796982] text-white text-sm font-medium cursor-pointer hover:bg-[#66576f] transition">
-                                    📁 파일 선택
-                                    <input type="file" accept=".xlsx,.xls" onChange={handleFileUpload} className="hidden" />
-                                </label>
+                                {role !== "member" && (
+                                    <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#796982] text-white text-sm font-medium cursor-pointer hover:bg-[#66576f] transition">
+                                        📁 파일 선택
+                                        <input type="file" accept=".xlsx,.xls" onChange={handleFileUpload} className="hidden" />
+                                    </label>
+                                )}
                                 <button onClick={exportToExcel} className="px-4 py-2.5 rounded-xl bg-green-600 text-white text-sm font-medium hover:bg-green-700 transition">
                                     📥 Excel 내보내기
                                 </button>
