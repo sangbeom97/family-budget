@@ -86,7 +86,7 @@ export default function MemberView({
         if (!currentUserId) return;
 
         if (currentUserRole === "owner") {
-            alert("모임장 권한을 다른 멤버에게 넘긴 후 탈퇴할 수 있습니다.");
+            alert("모임장 권한이 있는 동안에는 탈퇴할 수 없습니다. 먼저 다른 모임장에게 권한을 넘겨주세요.");
             return;
         }
 
@@ -190,7 +190,7 @@ export default function MemberView({
             );
 
             if (error) {
-                alert(`모임장 권한 이전 실패: ${error.message}`);
+                alert(`모임장 임명 실패: ${error.message}`);
                 return;
             }
         } else {
