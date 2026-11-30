@@ -137,7 +137,7 @@ export default function CategoryManager({
       </section>
       ) : (
         <p className="rounded-xl border border-[#f0e8f5] bg-white px-4 py-3 text-sm text-[#81768c]">
-          카테고리는 모임장만 추가하거나 삭제할 수 있습니다.
+          카테고리는 모임장과 운영진이 추가하거나 삭제할 수 있습니다.
         </p>
       )}
 
