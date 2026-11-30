@@ -24,6 +24,7 @@ export default function AnnouncementPopup() {
   const [notice, setNotice] = useState<Notice | null>(null);
   const [hiddenToday, setHiddenToday] = useState(false);
   const [showWelcomePopup, setShowWelcomePopup] = useState(false);
+  const [welcomeSeenKey, setWelcomeSeenKey] = useState<string | null>(null);
 
   useEffect(() => {
     setHiddenToday(localStorage.getItem(HIDE_KEY) === todayKey());
@@ -53,6 +54,7 @@ export default function AnnouncementPopup() {
 
       // 공지 게시 이후 가입한 사용자에게만 최초 1회 팝업을 표시합니다.
       if (new Date(user.created_at).getTime() >= new Date(latestNotice.created_at).getTime()) {
+        setWelcomeSeenKey(seenKey);
         setShowWelcomePopup(true);
       }
     };
@@ -64,13 +66,9 @@ export default function AnnouncementPopup() {
   }, []);
 
   const dismissWelcomePopup = () => {
-    if (notice) {
+    if (welcomeSeenKey) {
       // 사용자별·공지별로 확인 상태를 저장해 재방문 시 반복 노출하지 않습니다.
-      supabase.auth.getUser().then(({ data: userData }) => {
-        if (userData.user?.id) {
-          localStorage.setItem(`${WELCOME_SEEN_PREFIX}_${userData.user.id}_${notice.id}`, "1");
-        }
-      });
+      localStorage.setItem(welcomeSeenKey, "1");
     }
     setShowWelcomePopup(false);
   };
