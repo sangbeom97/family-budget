@@ -197,8 +197,8 @@ export function useGroupManagement({
 
       alert(
         isMissingGroupType
-          ? \`가계부 생성 실패: \${groupError.message}\\n\\nSupabase groups 테이블에 group_type 컬럼이 있는지 확인해주세요.\`
-          : \`가계부 생성 실패: \${groupError.message}\\n\\n오류 코드: \${groupError.code || "확인 불가"}\`
+          ? `가계부 생성 실패: ${groupError.message}\n\nSupabase groups 테이블에 group_type 컬럼이 있는지 확인해주세요.`
+          : `가계부 생성 실패: ${groupError.message}\n\n오류 코드: ${groupError.code || "확인 불가"}`
       );
       return;
     }
