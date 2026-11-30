@@ -194,6 +194,7 @@ export default function Home() {
     setDuplicateIndex,
     setDuplicateTotal,
     refreshTransactionData,
+    role,
   });
 
   // 인증 상태에 따른 화면 분기
