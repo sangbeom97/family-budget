@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase";
 type UseCategoryBudgetActionsParams = {
   currentGroupId: string;
   userId?: string;
+  role: string;
   selectedMonth: string;
   fetchCategories: () => void | Promise<void>;
   fetchBudgets: () => void | Promise<void>;
@@ -13,11 +14,16 @@ type UseCategoryBudgetActionsParams = {
 export function useCategoryBudgetActions({
   currentGroupId,
   userId,
+  role,
   selectedMonth,
   fetchCategories,
   fetchBudgets,
 }: UseCategoryBudgetActionsParams) {
   const addCategory = async (categoryName: string, categoryType: string) => {
+    if (role === "member") {
+      alert("모임원은 카테고리를 추가할 수 없습니다.");
+      return;
+    }
     if (!categoryName.trim() || !currentGroupId) return;
 
     try {
@@ -39,6 +45,10 @@ export function useCategoryBudgetActions({
   };
 
   const deleteCategory = async (name: string) => {
+    if (role === "member") {
+      alert("모임원은 카테고리를 삭제할 수 없습니다.");
+      return;
+    }
     if (!currentGroupId) return;
     if (!confirm(`[${name}] 카테고리를 삭제하시겠습니까?`)) return;
 
