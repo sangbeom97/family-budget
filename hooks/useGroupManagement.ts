@@ -190,7 +190,16 @@ export function useGroupManagement({
       .single();
 
     if (groupError) {
-      alert(`가계부 생성 실패: ${groupError.message}\n\n가계부 유형 기능을 사용하려면 Supabase에 group_type 컬럼 추가 SQL을 먼저 실행해주세요.`);
+      console.error("가계부 생성 실패 상세:", groupError);
+      const isMissingGroupType =
+        groupError.code === "42703" ||
+        /column .*group_type.* does not exist|group_type.*does not exist/i.test(groupError.message);
+
+      alert(
+        isMissingGroupType
+          ? \`가계부 생성 실패: \${groupError.message}\\n\\nSupabase groups 테이블에 group_type 컬럼이 있는지 확인해주세요.\`
+          : \`가계부 생성 실패: \${groupError.message}\\n\\n오류 코드: \${groupError.code || "확인 불가"}\`
+      );
       return;
     }
     if (!newGroup) return;
