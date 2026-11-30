@@ -45,6 +45,7 @@ type UseTransactionExcelOptions = {
   setDuplicateIndex: Dispatch<SetStateAction<number>>;
   setDuplicateTotal: Dispatch<SetStateAction<number>>;
   refreshTransactionData: () => void;
+  role: string;
 };
 
 export function useTransactionExcel({
@@ -57,10 +58,17 @@ export function useTransactionExcel({
   setDuplicateIndex,
   setDuplicateTotal,
   refreshTransactionData,
+  role,
 }: UseTransactionExcelOptions) {
   const [selectedFileName, setSelectedFileName] = useState("");
 
   const handleFileUpload = (e: ChangeEvent<HTMLInputElement>) => {
+    if (role === "member") {
+      e.target.value = "";
+      alert("모임원은 Excel 거래내역 가져오기를 사용할 수 없습니다.");
+      return;
+    }
+
     const file = e.target.files?.[0];
     if (!file || !currentGroupId) return;
     setSelectedFileName(file.name);
