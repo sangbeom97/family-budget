@@ -12,6 +12,7 @@ type Props = {
   savingCategories: string[];
   incomeCategories: string[];
   deleteCategory: (name: string) => void;
+  role: string;
 };
 
 const sections = [
@@ -64,7 +65,9 @@ export default function CategoryManager({
   savingCategories,
   incomeCategories,
   deleteCategory,
+  role,
 }: Props) {
+  const canManageCategories = role !== "member";
   const categoryGroups: Record<(typeof sections)[number]["categoriesKey"], string[]> = {
     fixedCategories,
     variableCategories,
@@ -87,6 +90,7 @@ export default function CategoryManager({
         </p>
       </div>
 
+      {canManageCategories ? (
       <section className="rounded-2xl border border-[#f0e8f5] bg-white p-4 text-[#292238] shadow-sm sm:p-5">
         <h3 className="mb-4 text-base font-bold">새 카테고리 추가</h3>
 
@@ -131,6 +135,11 @@ export default function CategoryManager({
           </div>
         </div>
       </section>
+      ) : (
+        <p className="rounded-xl border border-[#f0e8f5] bg-white px-4 py-3 text-sm text-[#81768c]">
+          카테고리는 모임장만 추가하거나 삭제할 수 있습니다.
+        </p>
+      )}
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {sections.map((section) => {
@@ -168,14 +177,16 @@ export default function CategoryManager({
                     <span className="break-all text-sm font-semibold text-[#665675]">
                       {category}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => deleteCategory(category)}
-                      aria-label={`${category} 삭제`}
-                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-base font-bold text-[#81768c] transition-colors hover:bg-red-100 hover:text-red-500"
-                    >
-                      ×
-                    </button>
+                    {canManageCategories && (
+                      <button
+                        type="button"
+                        onClick={() => deleteCategory(category)}
+                        aria-label={`${category} 삭제`}
+                        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-base font-bold text-[#81768c] transition-colors hover:bg-red-100 hover:text-red-500"
+                      >
+                        ×
+                      </button>
+                    )}
                   </div>
                 ))}
 
