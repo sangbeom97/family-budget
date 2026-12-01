@@ -47,11 +47,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    {
-      url: `${SITE_URL}/notices`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.5,
-    },
   ];
 }

@@ -199,13 +199,9 @@ export default function Home() {
   });
 
   // 인증 상태에 따른 화면 분기
-  if (authLoading) {
-    return (
-      <main className="min-h-screen flex items-center justify-center">
-        로딩중...
-      </main>
-    );
-  }
+  // 인증 확인 중에도 공개 소개 페이지를 먼저 렌더링해 검색 엔진이 핵심 내용을 읽을 수 있게 합니다.
+  // 로그인 세션이 확인되면 아래에서 실제 가계부 화면으로 전환됩니다.
+  if (authLoading) return <IntroPage />;
 
   if (!session) return <IntroPage />;
 

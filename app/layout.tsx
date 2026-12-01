@@ -17,9 +17,12 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.jellian.com"),
-  title: "Jellian(젤리안) - 신혼부부·부부 공동 가계부",
+  title: "젤리안 | 신혼부부·맞벌이 부부 공동 가계부",
   description:
-    "신혼부부와 맞벌이 부부를 위한 공동 가계부. 수입, 지출, 고정생활비, 저축과 월별 예산을 기록하고 함께 관리해 보세요.",
+    "신혼부부와 맞벌이 부부가 수입, 생활비, 고정·변동지출, 저축과 월별 예산을 함께 기록하는 공동 가계부입니다. 두 사람이 같은 내역을 확인하고 우리 집 돈 관리 기준을 만들어 보세요.",
+  alternates: {
+    canonical: "https://www.jellian.com",
+  },
   keywords: [
     "신혼부부 가계부",
     "부부 가계부",
@@ -35,9 +38,9 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     url: "https://www.jellian.com",
     siteName: "Jellian",
-    title: "Jellian(젤리안) - 신혼부부·부부 공동 가계부",
+    title: "젤리안 | 신혼부부·맞벌이 부부 공동 가계부",
     description:
-      "부부의 수입과 지출, 생활비와 예산을 한곳에서 함께 관리하세요.",
+      "신혼부부와 맞벌이 부부가 수입, 생활비, 지출과 저축 예산을 함께 기록하고 관리하는 공동 가계부입니다.",
   },
   icons: {
     icon: "/favicon.ico",

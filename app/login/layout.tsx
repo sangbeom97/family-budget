@@ -1,0 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "로그인 | 젤리안",
+  description: "젤리안에 로그인해 함께 쓰는 가계부를 확인하세요.",
+  robots: { index: false, follow: false },
+};
+
+export default function LoginLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return children;
+}
