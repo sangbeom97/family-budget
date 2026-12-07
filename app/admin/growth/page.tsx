@@ -37,11 +37,12 @@ export default function AdminGrowthPage() {
 
   const s = data?.summary;
   const cards = s ? [
-    ["전체 가입자", s.total_users, "가입한 전체 계정", "명"],
-    ["거래 기록 사용자", s.transaction_users, "거래 1건 이상 등록", "명"],
-    ["최근 7일 활성 사용자", s.active_users_7d, "최근 7일 거래 등록", "명"],
-    ["최근 30일 활성 사용자", s.active_users_30d, "최근 30일 거래 등록", "명"],
-    ["전체 거래 기록", s.total_transactions, `최근 7일 ${n(s.transactions_7d)}건 · 30일 ${n(s.transactions_30d)}건`, "건"],
+    ["가입 계정", s.total_users, "관리자 계정 포함 전체 가입 수", "명"],
+    ["일반 가입자", s.general_users, "관리자 계정 제외", "명"],
+    ["거래 기록 사용자", s.transaction_users, "일반 회원 중 거래 1건 이상", "명"],
+    ["최근 7일 활성 사용자", s.active_users_7d, "일반 회원 중 최근 7일 거래 등록", "명"],
+    ["최근 30일 활성 사용자", s.active_users_30d, "일반 회원 중 최근 30일 거래 등록", "명"],
+    ["일반 회원 거래 기록", s.total_transactions, `최근 7일 ${n(s.transactions_7d)}건 · 30일 ${n(s.transactions_30d)}건`, "건"],
     ["전체 모임", s.total_groups, `운영 ${n(s.active_groups)}개 · 보관 ${n(s.archived_groups)}개`, "개"],
     ["최근 7일 생성 모임", s.groups_created_7d, `최근 30일 ${n(s.groups_created_30d)}개 생성`, "개"],
     ["초대 링크 발급 모임", s.invite_link_groups, "초대 링크가 생성된 운영 모임", "개"],
@@ -67,7 +68,7 @@ export default function AdminGrowthPage() {
           <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-left text-xs"><thead className="text-[#81768c]"><tr className="border-b border-[#eee8f2]"><th className="py-3 pr-3">회원</th><th className="py-3 pr-3 text-right">누적 거래</th><th className="py-3 pr-3 text-right">최근 7일</th><th className="py-3 pr-3 text-right">최근 30일</th><th className="py-3 pr-3">가입일</th><th className="py-3">마지막 거래 기록</th></tr></thead><tbody>
             {data.users.map(u => <tr key={u.user_id} className="border-b border-[#f3eff5] last:border-0"><td className="py-3 pr-3"><p className="font-bold text-[#292238]">{u.nickname || "닉네임 없음"}</p><p className="mt-1 text-[#9a8da5]">{u.email || "-"}</p></td><td className="py-3 pr-3 text-right font-extrabold tabular-nums">{n(u.transaction_count)}건</td><td className="py-3 pr-3 text-right">{n(u.transaction_count_7d)}건</td><td className="py-3 pr-3 text-right">{n(u.transaction_count_30d)}건</td><td className="py-3 pr-3 text-[#81768c]">{dt(u.signup_at)}</td><td className="py-3 text-[#81768c]">{dt(u.last_transaction_at)}</td></tr>)}
           </tbody></table></div>
-          <p className="mt-3 text-xs leading-5 text-[#9a8da5]">활성 사용자는 로그인 여부가 아니라 실제 거래 등록 여부로 집계합니다. 거래 작성 시각(created_at)을 기준으로 최근 7일·30일을 계산합니다.</p>
+          <p className="mt-3 text-xs leading-5 text-[#9a8da5]">가입 계정 수에는 관리자 계정이 포함되지만, 거래 기록 사용자·활성 사용자·거래 건수는 관리자 계정을 제외한 일반 회원만 집계합니다. 로그인 여부가 아니라 실제 거래 등록 여부를 기준으로 하며, 거래 작성 시각(created_at)으로 최근 7일·30일을 계산합니다.</p>
         </section>
         <section className="rounded-2xl border border-[#eee8f2] bg-white p-5">
           <div className="mb-4"><h2 className="text-base font-extrabold text-[#292238]">모임 생성 및 초대 참여 현황</h2><p className="mt-1 text-xs text-[#9a8da5]">초대 링크 발급 여부와 가입 완료 인원</p></div>
