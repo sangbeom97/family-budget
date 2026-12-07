@@ -20,6 +20,7 @@ begin
     left join public.profiles p on p.id = u.id
     left join public.transactions t on t.user_id = u.id
     group by u.id, u.email, u.created_at, p.nickname
+    having not exists (select 1 from public.jellian_admins a where a.user_id = u.id)
   ),
   group_activity as (
     select g.id, g.name, g.group_type, g.created_at, g.archived_at,
@@ -34,12 +35,13 @@ begin
   select jsonb_build_object(
     'summary', jsonb_build_object(
       'total_users', (select count(*) from auth.users),
+      'general_users', (select count(*) from auth.users u where not exists (select 1 from public.jellian_admins a where a.user_id = u.id)),
       'transaction_users', (select count(*) from user_activity where transaction_count > 0),
-      'active_users_7d', (select count(distinct user_id) from public.transactions where user_id is not null and created_at >= now() - interval '7 days'),
-      'active_users_30d', (select count(distinct user_id) from public.transactions where user_id is not null and created_at >= now() - interval '30 days'),
-      'total_transactions', (select count(*) from public.transactions),
-      'transactions_7d', (select count(*) from public.transactions where created_at >= now() - interval '7 days'),
-      'transactions_30d', (select count(*) from public.transactions where created_at >= now() - interval '30 days'),
+      'active_users_7d', (select count(distinct t.user_id) from public.transactions t where t.user_id is not null and t.created_at >= now() - interval '7 days' and not exists (select 1 from public.jellian_admins a where a.user_id = t.user_id)),
+      'active_users_30d', (select count(distinct t.user_id) from public.transactions t where t.user_id is not null and t.created_at >= now() - interval '30 days' and not exists (select 1 from public.jellian_admins a where a.user_id = t.user_id)),
+      'total_transactions', (select count(*) from public.transactions t where t.user_id is not null and not exists (select 1 from public.jellian_admins a where a.user_id = t.user_id)),
+      'transactions_7d', (select count(*) from public.transactions t where t.user_id is not null and t.created_at >= now() - interval '7 days' and not exists (select 1 from public.jellian_admins a where a.user_id = t.user_id)),
+      'transactions_30d', (select count(*) from public.transactions t where t.user_id is not null and t.created_at >= now() - interval '30 days' and not exists (select 1 from public.jellian_admins a where a.user_id = t.user_id)),
       'total_groups', (select count(*) from public.groups),
       'active_groups', (select count(*) from public.groups where archived_at is null),
       'archived_groups', (select count(*) from public.groups where archived_at is not null),
