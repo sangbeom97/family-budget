@@ -37,14 +37,15 @@ export default function AdminGrowthPage() {
 
   const s = data?.summary;
   const cards = s ? [
-    ["전체 가입자", s.total_users, "가입한 전체 계정"],
-    ["거래 기록 사용자", s.transaction_users, "거래 1건 이상 등록"],
-    ["최근 7일 활성 사용자", s.active_users_7d, "최근 7일 거래 등록"],
-    ["최근 30일 활성 사용자", s.active_users_30d, "최근 30일 거래 등록"],
-    ["전체 거래 기록", s.total_transactions, `최근 7일 ${n(s.transactions_7d)}건 · 30일 ${n(s.transactions_30d)}건`],
-    ["전체 모임", s.total_groups, `운영 ${n(s.active_groups)}개 · 보관 ${n(s.archived_groups)}개`],
-    ["최근 7일 생성 모임", s.groups_created_7d, `최근 30일 ${n(s.groups_created_30d)}개 생성`],
-    ["초대 링크 가입 완료", s.invite_joins, `최근 7일 ${n(s.invite_joins_7d)}명 참여`],
+    ["전체 가입자", s.total_users, "가입한 전체 계정", "명"],
+    ["거래 기록 사용자", s.transaction_users, "거래 1건 이상 등록", "명"],
+    ["최근 7일 활성 사용자", s.active_users_7d, "최근 7일 거래 등록", "명"],
+    ["최근 30일 활성 사용자", s.active_users_30d, "최근 30일 거래 등록", "명"],
+    ["전체 거래 기록", s.total_transactions, `최근 7일 ${n(s.transactions_7d)}건 · 30일 ${n(s.transactions_30d)}건`, "건"],
+    ["전체 모임", s.total_groups, `운영 ${n(s.active_groups)}개 · 보관 ${n(s.archived_groups)}개`, "개"],
+    ["최근 7일 생성 모임", s.groups_created_7d, `최근 30일 ${n(s.groups_created_30d)}개 생성`, "개"],
+    ["초대 링크 발급 모임", s.invite_link_groups, "초대 링크가 생성된 운영 모임", "개"],
+    ["초대 링크 가입 완료", s.invite_joins, `최근 7일 ${n(s.invite_joins_7d)}명 참여`, "명"],
   ] : [];
 
   return <main className="min-h-[calc(100vh-4rem)] bg-[#f8f7fa] px-4 py-8 sm:px-6 lg:px-8">
@@ -59,7 +60,7 @@ export default function AdminGrowthPage() {
       : error ? <div className="rounded-2xl border border-red-100 bg-white p-6 text-sm text-red-600">{error}</div>
       : data ? <>
         <section className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map(([label, value, note]) => <article key={String(label)} className="rounded-2xl border border-[#eee8f2] bg-white p-5"><p className="text-sm font-semibold text-[#81768c]">{label}</p><p className="mt-2 text-3xl font-extrabold tabular-nums text-[#292238]">{n(Number(value))}<span className="ml-1 text-base">{String(label).includes("거래") ? "건" : String(label).includes("모임") ? "개" : "명"}</span></p><p className="mt-2 text-xs text-[#9a8da5]">{note}</p></article>)}
+          {cards.map(([label, value, note, unit]) => <article key={String(label)} className="rounded-2xl border border-[#eee8f2] bg-white p-5"><p className="text-sm font-semibold text-[#81768c]">{label}</p><p className="mt-2 text-3xl font-extrabold tabular-nums text-[#292238]">{n(Number(value))}<span className="ml-1 text-base">{unit}</span></p><p className="mt-2 text-xs text-[#9a8da5]">{note}</p></article>)}
         </section>
         <section className="mb-5 rounded-2xl border border-[#eee8f2] bg-white p-5">
           <div className="mb-4"><h2 className="text-base font-extrabold text-[#292238]">회원별 가계부 사용 현황</h2><p className="mt-1 text-xs text-[#9a8da5]">거래 등록 수와 마지막 기록 시점 · 최근 거래 사용자 우선</p></div>
