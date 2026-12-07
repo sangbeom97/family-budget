@@ -27,9 +27,18 @@ begin
       g.invite_code is not null as invite_link_enabled,
       count(gm.user_id) filter (where gm.user_id is not null)::bigint as member_count,
       count(gm.user_id) filter (where gm.user_id is not null and gm.role = 'member')::bigint as invite_join_count,
-      count(gm.user_id) filter (where gm.user_id is not null and gm.role = 'member' and gm.created_at >= now() - interval '7 days')::bigint as invite_join_count_7d
+      count(gm.user_id) filter (where gm.user_id is not null and gm.role = 'member' and gm.created_at >= now() - interval '7 days')::bigint as invite_join_count_7d,
+      coalesce(jsonb_agg(jsonb_build_object(
+        'user_id', gm.user_id,
+        'nickname', p.nickname,
+        'email', p.email,
+        'role', gm.role,
+        'joined_at', gm.created_at
+      ) order by case when gm.role = 'owner' then 0 else 1 end, gm.created_at)
+      filter (where gm.user_id is not null), '[]'::jsonb) as members
     from public.groups g
     left join public.group_members gm on gm.group_id = g.id
+    left join public.profiles p on p.id = gm.user_id
     group by g.id, g.name, g.group_type, g.created_at, g.archived_at, g.invite_code
   )
   select jsonb_build_object(
@@ -60,7 +69,8 @@ begin
       'group_id', id, 'name', name, 'group_type', group_type, 'created_at', created_at,
       'archived_at', archived_at, 'invite_link_enabled', invite_link_enabled,
       'member_count', member_count, 'invite_join_count', invite_join_count,
-      'invite_join_count_7d', invite_join_count_7d
+      'invite_join_count_7d', invite_join_count_7d,
+      'members', members
     ) order by created_at desc) from group_activity), '[]'::jsonb),
     'generated_at', now()
   ) into v_result;
