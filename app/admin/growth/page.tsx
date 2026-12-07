@@ -5,7 +5,7 @@ import Link from "next/link";
 import AdminNav from "@/app/admin/AdminNav";
 import { supabase } from "@/lib/supabase";
 
-type UserRow = { user_id: string; email: string | null; nickname: string | null; signup_at: string; transaction_count: number; transaction_count_7d: number; transaction_count_30d: number; last_transaction_at: string | null };
+type UserRow = { user_id: string; email: string | null; nickname: string | null; signup_at: string; is_admin: boolean; transaction_count: number; transaction_count_7d: number; transaction_count_30d: number; last_transaction_at: string | null };
 type GroupMember = { user_id: string; nickname: string | null; email: string | null; role: string; joined_at: string };
 type GroupRow = { group_id: string; name: string; group_type: string; created_at: string; archived_at: string | null; invite_link_enabled: boolean; member_count: number; invite_join_count: number; invite_join_count_7d: number; members: GroupMember[] };
 type GrowthData = { summary: Record<string, number>; users: UserRow[]; groups: GroupRow[]; generated_at: string };
@@ -67,9 +67,9 @@ export default function AdminGrowthPage() {
         <section className="mb-5 rounded-2xl border border-[#eee8f2] bg-white p-5">
           <div className="mb-4"><h2 className="text-base font-extrabold text-[#292238]">회원별 가계부 사용 현황</h2><p className="mt-1 text-xs text-[#9a8da5]">거래 등록 수와 마지막 기록 시점 · 최근 거래 사용자 우선</p></div>
           <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-left text-xs"><thead className="text-[#81768c]"><tr className="border-b border-[#eee8f2]"><th className="py-3 pr-3">회원</th><th className="py-3 pr-3 text-right">누적 거래</th><th className="py-3 pr-3 text-right">최근 7일</th><th className="py-3 pr-3 text-right">최근 30일</th><th className="py-3 pr-3">가입일</th><th className="py-3">마지막 거래 기록</th></tr></thead><tbody>
-            {data.users.map(u => <tr key={u.user_id} className="border-b border-[#f3eff5] last:border-0"><td className="py-3 pr-3"><p className="font-bold text-[#292238]">{u.nickname || "닉네임 없음"}</p><p className="mt-1 text-[#9a8da5]">{u.email || "-"}</p></td><td className="py-3 pr-3 text-right font-extrabold tabular-nums">{n(u.transaction_count)}건</td><td className="py-3 pr-3 text-right">{n(u.transaction_count_7d)}건</td><td className="py-3 pr-3 text-right">{n(u.transaction_count_30d)}건</td><td className="py-3 pr-3 text-[#81768c]">{dt(u.signup_at)}</td><td className="py-3 text-[#81768c]">{dt(u.last_transaction_at)}</td></tr>)}
+            {data.users.map(u => <tr key={u.user_id} className="border-b border-[#f3eff5] last:border-0"><td className="py-3 pr-3"><p className="font-bold text-[#292238]">{u.nickname || "닉네임 없음"}{u.is_admin && <span className="ml-2 rounded-full bg-[#f1e8f8] px-2 py-0.5 text-[10px] font-bold text-[#9145c9]">관리자</span>}</p><p className="mt-1 text-[#9a8da5]">{u.email || "-"}</p></td><td className="py-3 pr-3 text-right font-extrabold tabular-nums">{n(u.transaction_count)}건</td><td className="py-3 pr-3 text-right">{n(u.transaction_count_7d)}건</td><td className="py-3 pr-3 text-right">{n(u.transaction_count_30d)}건</td><td className="py-3 pr-3 text-[#81768c]">{dt(u.signup_at)}</td><td className="py-3 text-[#81768c]">{dt(u.last_transaction_at)}</td></tr>)}
           </tbody></table></div>
-          <p className="mt-3 text-xs leading-5 text-[#9a8da5]">가입 계정 수에는 관리자 계정이 포함되지만, 거래 기록 사용자·활성 사용자·거래 건수는 관리자 계정을 제외한 일반 회원만 집계합니다. 로그인 여부가 아니라 실제 거래 등록 여부를 기준으로 하며, 거래 작성 시각(created_at)으로 최근 7일·30일을 계산합니다.</p>
+          <p className="mt-3 text-xs leading-5 text-[#9a8da5]">회원별 목록에는 관리자 계정도 표시하며, 관리자 배지를 별도로 붙입니다. 상단의 거래 기록 사용자·활성 사용자·거래 건수 통계는 관리자 계정을 제외한 일반 회원만 집계합니다. 로그인 여부가 아니라 실제 거래 등록 여부를 기준으로 하며, 거래 작성 시각(created_at)으로 최근 7일·30일을 계산합니다.</p>
         </section>
         <section className="rounded-2xl border border-[#eee8f2] bg-white p-5">
           <div className="mb-4"><h2 className="text-base font-extrabold text-[#292238]">모임 생성 및 초대 참여 현황</h2><p className="mt-1 text-xs text-[#9a8da5]">모임별 참여자 이름·이메일·역할·가입일과 초대 링크 가입 완료 인원</p></div>
