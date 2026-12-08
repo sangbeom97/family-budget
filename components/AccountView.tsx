@@ -468,9 +468,9 @@ export default function AccountView(props: AccountViewProps) {
                         { title: "월별 저축률", key: "저축률", color: "#b38d9c", isPercent: true },
                         { title: "월별 소비패턴", keys: ["수입", "지출", "저축"], colors: ["#8c7a9b", "#b77b87", "#b38d9c"], isMulti: true }
                     ].map((chart, idx) => (
-                        <div key={idx} className="rounded-2xl border border-[#f0e8f5] bg-white p-4 shadow-sm sm:p-5">
-                            <h3 className="font-extrabold mb-4 text-sm">{chart.title}</h3>
-                            <div className="h-64 w-full sm:h-80">
+                        <div key={idx} className="rounded-2xl border border-[#f0e8f5] bg-white p-3.5 shadow-sm sm:p-5">
+                            <h3 className="mb-3 text-sm font-extrabold sm:mb-4">{chart.title}</h3>
+                            <div className="h-56 w-full sm:h-80">
     <ResponsiveContainer width="100%" height="100%">
         <BarChart
             data={monthlyData}
@@ -535,15 +535,30 @@ export default function AccountView(props: AccountViewProps) {
                         </div>
                     ))}
 
-                    <div className="rounded-2xl border border-[#f0e8f5] bg-white p-4 shadow-sm sm:p-5">
-                        <h3 className="font-extrabold mb-4 text-sm">연간 카테고리 TOP5</h3>
-                        <div className="space-y-3">
-                            {topCategories.map((item, index) => (
-                                <div key={item.category} className="flex justify-between border-b border-gray-200 pb-2 text-sm">
-                                    <span className="text-gray-700">{index + 1}. {item.category}</span>
-                                    <span className="font-extrabold text-red-500">₩ {item.total.toLocaleString()}</span>
-                                </div>
-                            ))}
+                    <div className="rounded-2xl border border-[#f0e8f5] bg-white p-3.5 shadow-sm sm:p-5">
+                        <h3 className="mb-4 text-sm font-extrabold">연간 카테고리 TOP5</h3>
+                        <div className="space-y-4">
+                            {topCategories.map((item, index) => {
+                                const maxTotal = Math.max(...topCategories.map((category) => category.total), 0);
+                                const shareWidth = maxTotal > 0 ? (item.total / maxTotal) * 100 : 0;
+
+                                return (
+                                    <div key={item.category} className="min-w-0">
+                                        <div className="mb-1.5 flex items-center justify-between gap-3 text-sm">
+                                            <span className="min-w-0 truncate font-medium text-gray-700">
+                                                <span className="mr-1.5 text-xs font-bold text-[#9b8ba5]">{index + 1}</span>
+                                                {item.category}
+                                            </span>
+                                            <span className="shrink-0 text-sm font-extrabold tabular-nums text-red-500">
+                                                ₩{item.total.toLocaleString()}
+                                            </span>
+                                        </div>
+                                        <div className="h-2 overflow-hidden rounded-full bg-[#f1edf3]">
+                                            <div className="h-full rounded-full bg-[#b77b87]" style={{ width: `${shareWidth}%` }} />
+                                        </div>
+                                    </div>
+                                );
+                            })}
                         </div>
                     </div>
                 </div>
