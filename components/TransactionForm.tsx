@@ -87,11 +87,14 @@ export default function TransactionForm({
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <div className="col-span-2 min-w-0 sm:col-span-1">
-          <label className="mb-2 block text-xs font-semibold text-[#665675]">
+          <label htmlFor="transaction-name" className="mb-2 block text-xs font-semibold text-[#665675]">
             항목명
           </label>
           <input
+            id="transaction-name"
             type="text"
+            enterKeyHint="next"
+            autoComplete="off"
             placeholder="예: 마트 장보기"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -100,10 +103,11 @@ export default function TransactionForm({
         </div>
 
         <div className="col-span-2 min-w-0 sm:col-span-1">
-          <label className="mb-2 block text-xs font-semibold text-[#665675]">
+          <label htmlFor="transaction-amount" className="mb-2 block text-xs font-semibold text-[#665675]">
             금액
           </label>
           <input
+            id="transaction-amount"
             type="text"
             lang="ko"
             inputMode="numeric"
@@ -123,10 +127,11 @@ export default function TransactionForm({
         </div>
 
         <div className="min-w-0">
-          <label className="mb-2 block text-xs font-semibold text-[#665675]">
+          <label htmlFor="transaction-date" className="mb-2 block text-xs font-semibold text-[#665675]">
             날짜
           </label>
           <input
+            id="transaction-date"
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
@@ -135,10 +140,11 @@ export default function TransactionForm({
         </div>
 
         <div className="min-w-0">
-          <label className="mb-2 block text-xs font-semibold text-[#665675]">
+          <label htmlFor="transaction-category" className="mb-2 block text-xs font-semibold text-[#665675]">
             카테고리
           </label>
           <select
+            id="transaction-category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             className={inputClass}
@@ -153,10 +159,11 @@ export default function TransactionForm({
 
         {type === "expense" && (
           <div className="min-w-0">
-            <label className="mb-2 block text-xs font-semibold text-[#665675]">
+            <label htmlFor="transaction-spend-type" className="mb-2 block text-xs font-semibold text-[#665675]">
               지출 유형
             </label>
             <select
+              id="transaction-spend-type"
               value={spendType}
               onChange={(e) => setSpendType(e.target.value)}
               className={inputClass}
@@ -170,11 +177,14 @@ export default function TransactionForm({
         )}
 
         <div className="col-span-2 min-w-0 sm:col-span-1">
-          <label className="mb-2 block text-xs font-semibold text-[#665675]">
+          <label htmlFor="transaction-memo" className="mb-2 block text-xs font-semibold text-[#665675]">
             메모
           </label>
           <input
+            id="transaction-memo"
             type="text"
+            enterKeyHint="done"
+            autoComplete="off"
             placeholder="추가 메모 (선택)"
             value={memo}
             onChange={(e) => setMemo(e.target.value)}
