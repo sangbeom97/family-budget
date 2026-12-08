@@ -207,7 +207,7 @@ export default function Home() {
 
   // 메인 레이아웃
   return (
-    <main className="min-h-screen bg-[#fffaff] px-3 pt-16 pb-24 text-[#292238] sm:px-5 sm:py-6 md:px-6 md:pl-20 sm:pb-6">
+    <main className="min-h-screen bg-[#fffaff] px-3 pt-16 pb-24 text-[#292238] sm:px-5 sm:pt-6 sm:pb-6 md:px-6 md:pl-20">
       <div className="mx-auto w-full max-w-6xl">
         <AnnouncementPopup />
 
