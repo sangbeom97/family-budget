@@ -85,8 +85,8 @@ export default function TransactionForm({
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="min-w-0">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="col-span-2 min-w-0 sm:col-span-1">
           <label className="mb-2 block text-xs font-semibold text-[#665675]">
             항목명
           </label>
@@ -99,24 +99,20 @@ export default function TransactionForm({
           />
         </div>
 
-        <div className="min-w-0">
+        <div className="col-span-2 min-w-0 sm:col-span-1">
           <label className="mb-2 block text-xs font-semibold text-[#665675]">
             금액
           </label>
           <input
   type="text"
   lang="ko"
+  inputMode="numeric"
+  enterKeyHint="done"
+  autoComplete="off"
   placeholder="금액 입력"
   value={amount}
-  onPointerDown={(e) => {
-    if (window.matchMedia("(pointer: coarse)").matches) {
-      e.currentTarget.setAttribute("inputmode", "numeric");
-    } else {
-      e.currentTarget.removeAttribute("inputmode");
-    }
-  }}
   onChange={(e) => setAmount(e.target.value.replace(/[^0-9]/g, ""))}
-  className={inputClass}
+  className={`${inputClass} text-lg font-extrabold tracking-wide`}
 />
         </div>
 
@@ -167,7 +163,7 @@ export default function TransactionForm({
           </div>
         )}
 
-        <div className="min-w-0">
+        <div className="col-span-2 min-w-0 sm:col-span-1">
           <label className="mb-2 block text-xs font-semibold text-[#665675]">
             메모
           </label>
@@ -182,6 +178,7 @@ export default function TransactionForm({
       </div>
 
       <button
+        type="button"
         onClick={addItem}
         className={`mt-5 min-h-12 w-full rounded-xl text-sm font-bold shadow-sm transition-all ${
           editingId
