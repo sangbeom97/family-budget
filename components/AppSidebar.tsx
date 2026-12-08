@@ -65,7 +65,7 @@ export default function AppSidebar({
     setIsSidebarOpen(false);
   };
 
-  const isListActive = mainTab === "account" && view === "list" && filter === "all";
+  const isListActive = mainTab === "account" && view === "list";
   const isBudgetActive = mainTab === "account" && view === "budget";
   const isCalendarActive = mainTab === "account" && view === "calendar";
 
