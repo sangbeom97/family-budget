@@ -179,7 +179,7 @@ export default function AppSidebar({
       {/* 모바일 하단 탭: 앱 전환을 고려한 고정 탐색 영역 */}
       <nav
         aria-label="주요 메뉴"
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-[#e6e3e7] bg-white/95 px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] shadow-[0_-4px_16px_rgba(35,25,45,0.06)] backdrop-blur-md md:hidden"
+        className={`fixed inset-x-0 bottom-0 z-30 grid ${role === "member" ? "grid-cols-3" : "grid-cols-4"} border-t border-[#e6e3e7] bg-white/95 px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] shadow-[0_-4px_16px_rgba(35,25,45,0.06)] backdrop-blur-md md:hidden`}
       >
         <button
           type="button"
