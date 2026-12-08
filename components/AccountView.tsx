@@ -551,7 +551,7 @@ export default function AccountView(props: AccountViewProps) {
 
             {/* 10. 예산 관리 뷰 영역 */}
             {view === "budget" && role !== "member" && (
-                <div className="space-y-3 mt-4">
+                <div className="mt-4 space-y-3">
                     {graphCategories
                         .filter((cat) => !savingCategories.includes(cat))
                         .map((cat) => {
@@ -561,29 +561,78 @@ export default function AccountView(props: AccountViewProps) {
                                 .reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
                             const budget = Number(budgets[cat] || 0);
                             const percent = budget > 0 ? (spent / budget) * 100 : 0;
+                            const remaining = budget - spent;
+                            const progressWidth = Math.min(Math.max(percent, 0), 100);
 
                             return (
-                                <div key={cat} className="rounded-xl border border-[#f0e8f5] bg-[#fffaff] p-4">
-                                    <div className="flex justify-between mb-2 text-sm">
-                                        <span className="font-semibold text-gray-800">{cat}</span>
-                                        <span className="font-extrabold">
-                                            ₩{spent.toLocaleString()} / ₩{budget.toLocaleString()}
+                                <div
+                                    key={cat}
+                                    className="rounded-2xl border border-[#f0e8f5] bg-white p-3.5 shadow-sm sm:p-4"
+                                >
+                                    <div className="mb-3 flex items-start justify-between gap-3">
+                                        <div className="min-w-0">
+                                            <h3 className="truncate text-sm font-bold text-[#292238] sm:text-base">{cat}</h3>
+                                            <p className="mt-1 text-xs text-[#81768c]">
+                                                {budget > 0
+                                                    ? remaining >= 0
+                                                        ? `남은 예산 ₩${remaining.toLocaleString()}`
+                                                        : `예산 초과 ₩${Math.abs(remaining).toLocaleString()}`
+                                                    : "아직 예산을 설정하지 않았어요."}
+                                            </p>
+                                        </div>
+                                        <span
+                                            className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${
+                                                budget <= 0
+                                                    ? "bg-gray-100 text-gray-500"
+                                                    : percent > 100
+                                                        ? "bg-red-50 text-red-600"
+                                                        : "bg-[#f3edf7] text-[#796982]"
+                                            }`}
+                                        >
+                                            {budget <= 0 ? "미설정" : `${Math.round(percent)}% 사용`}
                                         </span>
                                     </div>
 
-                                    
+                                    <div className="flex items-baseline justify-between gap-2">
+                                        <span className="text-xs text-[#81768c]">사용 금액</span>
+                                        <span className="text-sm font-extrabold tabular-nums text-[#292238] sm:text-base">
+                                            ₩{spent.toLocaleString()}
+                                            <span className="ml-1 font-medium text-[#81768c]">
+                                                / ₩{budget.toLocaleString()}
+                                            </span>
+                                        </span>
+                                    </div>
 
-                                    <div className="flex justify-between mt-3 items-center">
+                                    <div
+                                        className="mt-2 h-2.5 overflow-hidden rounded-full bg-[#f1edf3]"
+                                        role="progressbar"
+                                        aria-label={`${cat} 예산 사용률`}
+                                        aria-valuemin={0}
+                                        aria-valuemax={100}
+                                        aria-valuenow={Math.round(progressWidth)}
+                                    >
+                                        <div
+                                            className={`h-full rounded-full transition-all ${
+                                                percent > 100 ? "bg-red-400" : "bg-[#9b78ad]"
+                                            }`}
+                                            style={{ width: `${progressWidth}%` }}
+                                        />
+                                    </div>
+
+                                    <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                                        <label className="text-xs font-semibold text-[#665675]" htmlFor={`budget-${cat}`}>
+                                            월 예산 설정
+                                        </label>
                                         <input
+                                            id={`budget-${cat}`}
                                             type="number"
+                                            min="0"
+                                            inputMode="numeric"
                                             value={budgets[cat] || ""}
                                             placeholder="예산 입력"
                                             onChange={(e) => saveBudget(cat, e.target.value)}
-                                            className={`${inputClass} w-32 py-1 text-sm`}
+                                            className={`${inputClass} w-full py-2 text-sm tabular-nums sm:w-40`}
                                         />
-                                        <span className={`text-sm font-bold ${percent > 100 ? "text-red-500" : "text-[#796982]"}`}>
-                                            {Math.round(percent)}%
-                                        </span>
                                     </div>
                                 </div>
                             );
