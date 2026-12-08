@@ -213,7 +213,7 @@ export default function AccountView(props: AccountViewProps) {
             )}
 
             {/* 5. 검색 및 카테고리 필터 바 */}
-            <div className="mb-5 grid grid-cols-1 gap-3 rounded-2xl border border-[#f0e8f5] bg-white p-4 shadow-sm sm:grid-cols-2 sm:p-5 lg:grid-cols-3">
+            <div className="mb-4 grid grid-cols-1 gap-2.5 rounded-2xl border border-[#f0e8f5] bg-white p-3 shadow-sm sm:mb-5 sm:grid-cols-2 sm:gap-3 sm:p-5 lg:grid-cols-3">
                 <input
                     type="text"
                     placeholder="검색어 입력"
@@ -275,11 +275,11 @@ export default function AccountView(props: AccountViewProps) {
                 <div className="mt-4">
                     {filter !== "income" && (
                         <>
-                            <div className="mb-4 rounded-2xl border border-[#f0e8f5] bg-white p-5 shadow-sm">
+                            <div className="mb-4 rounded-2xl border border-[#f0e8f5] bg-white p-3 shadow-sm sm:p-5">
                                 <CategoryChart view={view} categoryData={categoryData} yearlyCategoryData={yearlyCategoryData} />
                             </div>
 
-                            <div className="mb-4 rounded-2xl border border-[#f0e8f5] bg-white p-5 shadow-sm">
+                            <div className="mb-4 rounded-2xl border border-[#f0e8f5] bg-white p-3 shadow-sm sm:p-5">
                                 <h3 className="mb-4 text-base font-extrabold text-[#292238]">
     예산 대비 사용 현황
 </h3>
