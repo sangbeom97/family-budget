@@ -60,9 +60,14 @@ export default function TransactionForm({
       </div>
 
       {/* 수입 / 지출 선택 */}
-      <div className="mb-5 grid grid-cols-2 gap-2">
+      <div
+        className="mb-5 grid grid-cols-2 gap-2"
+        role="group"
+        aria-label="거래 유형 선택"
+      >
         <button
           type="button"
+          aria-pressed={type === "expense"}
           onClick={() => setType("expense")}
           className={`min-h-12 rounded-xl text-sm font-bold transition-all ${
             type === "expense"
@@ -74,6 +79,7 @@ export default function TransactionForm({
         </button>
         <button
           type="button"
+          aria-pressed={type === "income"}
           onClick={() => setType("income")}
           className={`min-h-12 rounded-xl text-sm font-bold transition-all ${
             type === "income"
