@@ -50,18 +50,18 @@ export default function SummaryCards({
   ];
 
   return (
-    <section className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+    <section className="mb-5 grid grid-cols-2 gap-2.5 sm:mb-6 sm:gap-4 lg:grid-cols-3">
       {/* 핵심 잔액 */}
       <div
-        className={`col-span-2 rounded-2xl border p-5 shadow-sm sm:p-6 lg:col-span-3 ${cardClass}`}
+        className={`col-span-2 min-w-0 rounded-2xl border p-4 shadow-sm sm:p-6 lg:col-span-3 ${cardClass}`}
       >
-        <p className={`mb-2 text-sm font-semibold ${subTextClass}`}>
+        <p className={`mb-1.5 text-xs font-semibold sm:mb-2 sm:text-sm ${subTextClass}`}>
           실시간 잔액
         </p>
-        <h2 className="break-all text-3xl font-extrabold tracking-tight sm:text-4xl">
+        <h2 className="whitespace-nowrap text-[clamp(1.55rem,7vw,2.25rem)] font-extrabold tracking-tight sm:text-4xl">
           ₩{currentBalance.toLocaleString()}
         </h2>
-        <p className={`mt-2 text-xs ${subTextClass}`}>
+        <p className={`mt-1.5 text-[11px] sm:mt-2 sm:text-xs ${subTextClass}`}>
           선택한 기간 및 작성자 기준
         </p>
       </div>
@@ -70,12 +70,12 @@ export default function SummaryCards({
       {cards.map((card) => (
         <div
           key={card.label}
-          className={`min-w-0 rounded-2xl border p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5 ${cardClass}`}
+          className={`min-w-0 rounded-2xl border p-3 shadow-sm transition-shadow hover:shadow-md sm:p-5 ${cardClass}`}
         >
           <p className={`mb-2 text-sm font-semibold ${subTextClass}`}>
             {card.label}
           </p>
-          <p className={`break-all text-lg font-extrabold tracking-tight sm:text-xl ${card.color}`}>
+          <p className={`whitespace-nowrap text-[clamp(0.88rem,4vw,1.25rem)] font-extrabold tracking-tight sm:text-xl ${card.color}`}>
             ₩{card.amount.toLocaleString()}
           </p>
         </div>
