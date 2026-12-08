@@ -108,7 +108,7 @@ export default function ListView({
           items.map((item) => (
             <div
               key={item.id}
-              className="flex min-w-0 flex-col gap-3 rounded-xl border border-[#f0e8f5] bg-white p-3 shadow-sm transition-all hover:border-[#d5e3f7] hover:shadow-md sm:flex-row sm:items-center sm:justify-between sm:p-4"
+              className="flex min-w-0 items-start justify-between gap-2 rounded-xl border border-[#f0e8f5] bg-white p-3 shadow-sm transition-all hover:border-[#d5e3f7] hover:shadow-md sm:items-center sm:p-4"
             >
               <div className="min-w-0 flex-1 space-y-1.5">
                 <p className="break-words text-sm font-bold text-[#292238]">
@@ -155,9 +155,9 @@ export default function ListView({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#f7f0fa] pt-3 sm:flex-col sm:items-end sm:border-0 sm:pt-0">
+              <div className="flex shrink-0 flex-col items-end gap-2 pt-0">
                 <p
-                  className={`whitespace-nowrap text-base font-extrabold tracking-tight ${
+                  className={`whitespace-nowrap text-sm font-extrabold tracking-tight sm:text-base ${
                     item.type === "income"
                       ? "text-[#9145c9]"
                       : "text-[#e45d94]"
@@ -171,14 +171,14 @@ export default function ListView({
                   <div className="flex gap-2">
                     <button
                       onClick={() => startEdit(item)}
-                      className="min-h-9 rounded-lg border border-[#f0e8f5] bg-white px-3 py-1.5 text-xs font-semibold text-[#665675] transition-colors hover:bg-[#f7f0fa]"
+                      className="min-h-9 rounded-lg border border-[#f0e8f5] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#665675] transition-colors hover:bg-[#f7f0fa] sm:px-3"
                     >
                       수정
                     </button>
 
                     <button
                       onClick={() => deleteItem(item.id)}
-                      className="min-h-9 rounded-lg bg-[#fff0f0] px-3 py-1.5 text-xs font-semibold text-[#e5484d] transition-colors hover:bg-[#ffe3e3]"
+                      className="min-h-9 rounded-lg bg-[#fff0f0] px-2.5 py-1.5 text-xs font-semibold text-[#e5484d] transition-colors hover:bg-[#ffe3e3] sm:px-3"
                     >
                       삭제
                     </button>
