@@ -103,7 +103,7 @@ export default function TransactionForm({
           <label className="mb-2 block text-xs font-semibold text-[#665675]">
             금액
           </label>
-                    <input
+          <input
             type="text"
             lang="ko"
             inputMode="numeric"
@@ -114,6 +114,12 @@ export default function TransactionForm({
             onChange={(e) => setAmount(e.target.value.replace(/[^0-9]/g, ""))}
             className={`${inputClass} text-lg font-extrabold tracking-wide`}
           />
+          <p
+            aria-live="polite"
+            className="mt-1.5 min-h-4 text-right text-xs font-semibold text-[#81768c]"
+          >
+            {amount ? `₩${(Number(amount) || 0).toLocaleString("ko-KR")}` : "숫자만 입력해 주세요"}
+          </p>
         </div>
 
         <div className="min-w-0">
