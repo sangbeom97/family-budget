@@ -97,6 +97,8 @@ type AccountViewProps = {
     addItem: () => void;
     editingId: number | null;
     role: string;
+    canWriteTransactions: boolean;
+    canDeleteTransactions: boolean;
 };
 
 export default function AccountView(props: AccountViewProps) {
@@ -111,7 +113,8 @@ export default function AccountView(props: AccountViewProps) {
         deleteItem, startEdit, monthlyData, topCategories,
         items, budgets, saveBudget, isRealExpense, variableBudgetTotal, remainVariableBudget,
         name, setName, memo, setMemo, amount, setAmount, date, setDate, type, setType,
-        category, setCategory, spendType, setSpendType, currentCategories, addItem, editingId, role
+        category, setCategory, spendType, setSpendType, currentCategories, addItem, editingId, role,
+        canWriteTransactions, canDeleteTransactions
     } = props;
 
     const mobileBudgetCompareData = budgetCompareData.filter(
@@ -413,7 +416,7 @@ export default function AccountView(props: AccountViewProps) {
                     )}
 
                     <div className="space-y-4 pb-3">
-                        {role !== "member" && (
+                        {canWriteTransactions && (
                             <TransactionForm
                                 name={name} setName={setName} memo={memo} setMemo={setMemo}
                                 amount={amount} setAmount={setAmount} date={date} setDate={setDate}
@@ -426,9 +429,9 @@ export default function AccountView(props: AccountViewProps) {
                         <div className="mb-5 mt-4 rounded-2xl border border-[#f0e8f5] bg-white p-5 text-center shadow-sm sm:p-6">
                             <div className="text-3xl mb-2">📊</div>
                             <h3 className="font-bold text-base mb-1">Excel 가져오기 / 내보내기</h3>
-                            <p className="text-xs mb-4 text-gray-500">{role === "member" ? "모임원은 Excel 내보내기만 사용할 수 있습니다." : "파일을 선택하거나 기존 데이터를 내보낼 수 있습니다."}</p>
+                            <p className="text-xs mb-4 text-gray-500">{canWriteTransactions ? "파일을 선택하거나 기존 데이터를 내보낼 수 있습니다." : "모임원은 Excel 내보내기만 사용할 수 있습니다."}</p>
                             <div className="flex flex-col justify-center gap-3 sm:flex-row">
-                                {role !== "member" && (
+                                {canWriteTransactions && (
                                     <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#796982] text-white text-sm font-medium cursor-pointer hover:bg-[#66576f] transition">
                                         📁 파일 선택
                                         <input type="file" accept=".xlsx,.xls" onChange={handleFileUpload} className="hidden" />
@@ -449,7 +452,8 @@ export default function AccountView(props: AccountViewProps) {
                             groupMembers={groupMembers}
                             deleteItem={deleteItem}
                             startEdit={startEdit}
-                            role={role}
+                            canWriteTransactions={canWriteTransactions}
+                            canDeleteTransactions={canDeleteTransactions}
                         />
                     </div>
                 </div>
