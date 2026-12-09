@@ -59,7 +59,8 @@ type Props = {
   groupMembers: GroupMember[];
   deleteItem: (id: number) => void;
   startEdit: (item: Item) => void;
-  role: string;
+  canWriteTransactions: boolean;
+  canDeleteTransactions: boolean;
 };
 
 export default function ListView({
@@ -68,7 +69,8 @@ export default function ListView({
   groupMembers,
   deleteItem,
   startEdit,
-  role,
+  canWriteTransactions,
+  canDeleteTransactions,
 }: Props) {
   const creatorNameById = useMemo(
     () => new Map(groupMembers.map((member) => [member.id, member.nickname])),
@@ -167,7 +169,7 @@ export default function ListView({
                   {Number(item.amount).toLocaleString()}
                 </p>
 
-                {role !== "member" && (
+                {canWriteTransactions && (
                   <div className="flex gap-2">
                     <button
                       onClick={() => startEdit(item)}
@@ -176,12 +178,14 @@ export default function ListView({
                       수정
                     </button>
 
-                    <button
-                      onClick={() => deleteItem(item.id)}
-                      className="min-h-9 rounded-lg bg-[#fff0f0] px-2.5 py-1.5 text-xs font-semibold text-[#e5484d] transition-colors hover:bg-[#ffe3e3] sm:px-3"
-                    >
-                      삭제
-                    </button>
+                    {canDeleteTransactions && (
+                      <button
+                        onClick={() => deleteItem(item.id)}
+                        className="min-h-9 rounded-lg bg-[#fff0f0] px-2.5 py-1.5 text-xs font-semibold text-[#e5484d] transition-colors hover:bg-[#ffe3e3] sm:px-3"
+                      >
+                        삭제
+                      </button>
+                    )}
                   </div>
                 )}
               </div>

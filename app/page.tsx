@@ -123,6 +123,9 @@ export default function Home() {
   useInitialNavigation({ setMainTab, setFilter, setView });
 
   const role = useGroupRole(currentGroupId, session?.user?.id);
+  const currentGroupType = groups.find((group) => group.id === currentGroupId)?.group_type;
+  const canWriteTransactions = role !== "member" || currentGroupType === "household";
+  const canDeleteTransactions = role === "owner" || role === "admin";
 
   const handleLeaveGroup = async () => {
     await fetchUserGroups();
@@ -195,7 +198,7 @@ export default function Home() {
     setDuplicateIndex,
     setDuplicateTotal,
     refreshTransactionData,
-    role,
+    canWriteTransactions,
   });
 
   // 인증 상태에 따른 화면 분기
@@ -312,6 +315,8 @@ export default function Home() {
                 addItem={addItem}
                 editingId={editingId}
                 role={role}
+                canWriteTransactions={canWriteTransactions}
+                canDeleteTransactions={canDeleteTransactions}
               />
             )}
 
