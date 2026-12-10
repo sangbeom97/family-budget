@@ -60,17 +60,32 @@ export function useGroupData({
       const start = `${selectedMonth}-01`;
       const end = `${selectedMonth}-${String(lastDay).padStart(2, "0")}`;
 
-      const { data, error } = await supabase
-        .from("transactions")
-        .select("*")
-        .eq("group_id", currentGroupId)
-        .gte("date", start)
-        .lte("date", end)
-        .order("date", { ascending: false });
+      // Supabase 기본 조회 제한(최대 1,000행)으로 월별 거래가 누락되지 않도록 전체 페이지 조회
+      const allMonthItems: Item[] = [];
+      const pageSize = 1000;
+      let from = 0;
 
-      if (error) throw error;
-      if (version !== requestVersion.current) return;
-      setItems(data || []);
+      while (true) {
+        const { data, error } = await supabase
+          .from("transactions")
+          .select("*")
+          .eq("group_id", currentGroupId)
+          .gte("date", start)
+          .lte("date", end)
+          .order("date", { ascending: false })
+          .order("id", { ascending: false })
+          .range(from, from + pageSize - 1);
+
+        if (error) throw error;
+        if (version !== requestVersion.current) return;
+
+        const page = data || [];
+        allMonthItems.push(...page);
+        if (page.length < pageSize) break;
+        from += pageSize;
+      }
+
+      if (version === requestVersion.current) setItems(allMonthItems);
     } catch (error) {
       console.error("거래내역 조회 실패:", error);
     } finally {
