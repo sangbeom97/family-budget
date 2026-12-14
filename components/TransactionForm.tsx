@@ -1,4 +1,3 @@
-
 "use client";
 
 type Props = {
@@ -109,8 +108,12 @@ export default function TransactionForm({
           <input
             id="transaction-amount"
             type="text"
-            lang="ko"
-            inputMode="numeric"
+            inputMode="text"
+            onPointerDown={(e) => {
+              e.currentTarget.inputMode = window.matchMedia("(pointer: coarse)").matches
+                ? "numeric"
+                : "text";
+            }}
             enterKeyHint="done"
             autoComplete="off"
             placeholder="금액 입력"
